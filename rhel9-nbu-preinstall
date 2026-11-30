@@ -1,12 +1,14 @@
 yum install -y bash-completion net-tools dbus curl wget mc nc vim dos2unix s-nail ntsysv sysfsutils bind-utils yum-utils nfs-utils samba samba-winbind-clients sysstat tcpdump libXtst xterm dnsmasq fuse fuse3 chrony nscd open-vm-tools jq mailcap lvm2 udev udica libnsl libseccomp libtirpc selinu* nginx git dmidecode ipmitool libxcrypt-compat python3-dateutil python3-magic awscli podman podman-plugins
+
 yum install -y adcli realmd sssd oddjob oddjob-mkhomedir samba-common-tools krb5-workstation authselect-compat
+
+rpm -hiv https://dl.fedoraproject.org/pub/epel/9/Everything/x86_64/Packages/n/ncurses-compat-libs-6.2-8.20210508.1.el9.x86_64.rpm
 
 dnf install https://dl.fedoraproject.org/pub/epel/epel-release-latest-9.noarch.rpm
 yum install -y libguestfs python3-libguestfs libguestfs-winsupport libldm
 echo -e "/usr/bin/ldmtool\n/usr/lib64/libldm-1.0.so.0\n/usr/lib64/libldm-1.0.so.0.0.0" > /usr/lib64/guestfs/supermin.d/hostfiles-for-ldm
 echo -e "readline\nglib2\njson-glib\nlibuuid\ndevice-mapper\nzlib" > /usr/lib64/guestfs/supermin.d/packages-for-ldm
 
-rpm -hiv https://dl.fedoraproject.org/pub/epel/9/Everything/x86_64/Packages/n/ncurses-compat-libs-6.2-8.20210508.1.el9.x86_64.rpm
 rpm -hiv https://dl.fedoraproject.org/pub/epel/9/Everything/x86_64/Packages/s/s3fs-fuse-1.95-1.el9.x86_64.rpm
 rpm -hiv https://dl.fedoraproject.org/pub/epel/9/Everything/x86_64/Packages/s/s3cmd-2.4.0-1.el9.noarch.rpm
 
