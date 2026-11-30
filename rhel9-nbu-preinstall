@@ -109,9 +109,6 @@ usermod -a -G nbwebgrp nbsvcusr
 /usr/openv/netbackup/bin/admincmd/bpconfig -mj 96
 /usr/openv/netbackup/bin/admincmd/bpretlevel -r 99 1 d
 
-mkdir /usr/openv/netbackup/db/altnames
-touch /usr/openv/netbackup/db/altnames/No.Restrictions
-
 touch /usr/openv/netbackup/db/config/USE_BACKUP_MEDIA_SERVER_FOR_RESTORE
 touch /usr/openv/netbackup/db/config/DPS_PROXYNOEXPIRE 
 echo 3600 > /usr/openv/netbackup/db/config/DPS_PROXYDEFAULTSENDTMO
@@ -122,6 +119,9 @@ echo 3600 > /usr/openv/netbackup/db/config/REPORT_RAW_KBS
 echo 100000 > /usr/openv/netbackup/MAX_ENTRIES_PER_ADD
 echo 0 > /usr/openv/netbackup/NET_BUFFER_SZ
 
+echo "CONF_WORM_USE_CLOCK = 1" >> /usr/openv/netbackup/bp.conf
+echo "BPXM_WAIT_ON_RESTORE = 1" >> /usr/openv/netbackup/bp.conf
+echo "SKIP_INCONSISTENT_ENTRIES_FROM_CATALOG = TRUE" >> /usr/openv/netbackup/bp.conf
 
 echo 30 > /usr/openv/netbackup/db/config/OPT_DUP_WAIT_SLEEP --> Media Server
 
@@ -132,6 +132,9 @@ echo PROXY_DELAYED_SHUTDOWN = 1 | nbsetconfig
 ### Kurulum Bittikten Sonra Çalıştırılacak ###
 
 /usr/openv/netbackup/bin/admincmd/bpnbaz -AddRBACPrincipal -User unixpwd:/etc/passwd:nbadmin
+
+mkdir /usr/openv/netbackup/db/altnames
+touch /usr/openv/netbackup/db/altnames/No.Restrictions
 
 ### Concat Volume on NVMe ###
 mkdir /MSDP
