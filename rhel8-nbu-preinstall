@@ -12,7 +12,7 @@ ln -s /usr/lib64/libtinfo.so.6.1 /usr/lib64/libtinfo.so.5
 
 def=$(cat /root/.bash_profile | grep "\$PATH")
 echo $def
-nbu="/usr/openv/netbackup/bin:/usr/openv/netbackup/bin/admincmd:/usr/openv/netbackup/bin/goodies:/usr/openv/netbackup/bin/goodies/support:/usr/openv/volmgr/bin:/usr/openv/pdde/pdcr/bin:/usr/openv/pdde/pdag/bin:/usr/openv/pdde/vpfs/bin:/opt/VRTS/bin:/opt/VRTSvcs/bin"
+nbu="/usr/openv/netbackup/bin:/usr/openv/netbackup/bin/admincmd:/usr/openv/netbackup/bin/goodies:/usr/openv/netbackup/bin/goodies/support:/usr/openv/volmgr/bin:/usr/openv/pdde/pdcr/bin:/usr/openv/pdde/pdag/bin:/usr/openv/pdde/vpfs/bin:/usr/openv/analyticscollector/mbs/bin:/opt/VRTS/bin:/opt/VRTSvcs/bin"
 xxx=($def:$nbu)
 echo $xxx
 sed -i "s|$def|$xxx|g" /root/.bash_profile
